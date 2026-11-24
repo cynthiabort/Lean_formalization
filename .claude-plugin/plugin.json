@@ -1,0 +1,5 @@
+{
+  "name": "lean-formalization",
+  "description": "Skills to formalize mathematics into sorry-free Lean 4 + Mathlib, and to informalize Lean libraries back into checked, human-readable papers.",
+  "version": "0.1.0"
+}

@@ -1,0 +1,9 @@
+{
+  "lib": "MyLib",
+  "leanRoot": "../",
+  "surface": "T1+T2",
+  "audit": "standard",
+  "roots": ["MyLib.main_theorem"],
+  "sourcePaper": null,
+  "extraAxioms": []
+}
