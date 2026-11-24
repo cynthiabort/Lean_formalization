@@ -100,6 +100,6 @@ instead of duplicated per-branch leaves, and validates every signature early.
 ## Subagents
 
 When the user chose more than one agent, waves run in parallel; the mechanics, the brief and
-integration are in [AGENTS.md](AGENTS.md). The supervisor (you) owns `Basic.lean`, shared
+integration are in [PARALLEL.md](PARALLEL.md). The supervisor (you) owns `Basic.lean`, shared
 `Facts/` files, `LIB.lean`, `formalization.json`, the scope-boundary file, the log and every
 commit.

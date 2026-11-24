@@ -11,7 +11,7 @@ its Lean declaration. **The Lean statement is the sole ground truth**; docstring
 are untrusted hints.
 
 Skill files: [METHOD.md](METHOD.md) (how to write; read before step 5),
-[VERIFIER.md](VERIFIER.md) (the reviewer brief), [AGENTS.md](AGENTS.md) (parallel waves),
+[VERIFIER.md](VERIFIER.md) (the reviewer brief), [PARALLEL.md](PARALLEL.md) (parallel waves),
 `scripts/`, `templates/`.
 `SKILL_DIR` below means this skill's folder. The Lean input is **read-only** throughout.
 
@@ -96,7 +96,7 @@ they cite from other sections is admitted) and their pending declarations in wri
 - **First section solo:** write and review the deepest READY section yourself (usually the
   shared definitions), to settle the glossary floor and validate the pipeline.
 - **Then, if `agents` > 1, work in waves** — dispatching is the default from here, not
-  something to reconsider each time. Follow [AGENTS.md](AGENTS.md): dispatch writers for up to
+  something to reconsider each time. Follow [PARALLEL.md](PARALLEL.md): dispatch writers for up to
   `agents` READY sections in one message, send each returned section to a reviewer as soon as
   it arrives, admit accepted entries, re-run `plan_waves.py`, and refill free agent slots with
   newly READY sections. Write solo only when a single section is READY, and note it in the log.

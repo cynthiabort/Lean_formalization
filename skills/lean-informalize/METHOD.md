@@ -75,7 +75,7 @@ Conventions:
 ## Orchestration
 
 Sections are scheduled bottom-up by `plan_waves.py`; parallel waves follow
-[AGENTS.md](AGENTS.md). Whoever writes, the supervisor alone edits `GLOSSARY.md`,
+[PARALLEL.md](PARALLEL.md). Whoever writes, the supervisor alone edits `GLOSSARY.md`,
 `ledger.json` and `PAPER.md`.
 
 ## The log (`INFORMALIZATION_LOG.md`)

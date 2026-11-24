@@ -15,7 +15,7 @@ the copied source, the library, the log and the gate. Nothing is written elsewhe
 own toolchain and Mathlib-cache downloads.
 
 Skill files: [METHOD.md](METHOD.md) (the recursive method, read before step 4),
-[TRANSCRIBE.md](TRANSCRIBE.md) (step 3), [AGENTS.md](AGENTS.md) (parallel waves, step 4),
+[TRANSCRIBE.md](TRANSCRIBE.md) (step 3), [PARALLEL.md](PARALLEL.md) (parallel waves, step 4),
 [WORKSPACE.md](WORKSPACE.md) (dependency management,
 read before step 2 and whenever a Lake/toolchain question comes up), `scripts/`, `templates/`.
 `SKILL_DIR` below means this skill's folder.
@@ -85,7 +85,7 @@ Read [METHOD.md](METHOD.md) in full, then run passes. Each pass:
 
 **From pass 2, if `agents` > 1, every pass is a wave of subagents** — dispatching is the
 default from then on, not something to reconsider each pass. Follow
-[AGENTS.md](AGENTS.md): split the open targets into up to `agents` clusters with disjoint
+[PARALLEL.md](PARALLEL.md): split the open targets into up to `agents` clusters with disjoint
 files, create one worktree per cluster with `scripts/agent_worktree.sh`, dispatch all agents
 in a single message so they run concurrently, then integrate them one at a time. Prove solo
 only when fewer than two independent clusters remain, and say so in the pass entry.
