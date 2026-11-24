@@ -13,6 +13,7 @@ file records what is specific to this run. Update it at the end of every pass.
 
 - Lean toolchain: <lean-toolchain>; Mathlib: <rev>
 - Dependency source: <reused cache at PATH | fresh cache download>
+- Proving agents: <1 = solo | N in parallel worktrees>
 - Build: `lake build {{LIB}}`; gate: `python3 gate.py` (`--terminal` at the end)
 
 ## Decisions and divergences

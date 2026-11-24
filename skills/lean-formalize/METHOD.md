@@ -97,17 +97,9 @@ instead of duplicated per-branch leaves, and validates every signature early.
   source LaTeX in a provenance comment if it has one, and `:= by sorry`. Import it from
   `LIB.lean` (the gate rejects orphan modules).
 
-## Subagents (only if the user allowed them in step 1)
+## Subagents
 
-Prove the pattern solo on one result first. Then:
-
-- **Disjoint file ownership.** Each agent owns its section file(s) plus new leaf files it
-  creates. No agent edits `Basic.lean`, shared `Facts/` files it does not own, the scope-boundary
-  file, `formalization.json`, `LIB.lean`, or the log.
-- **Cluster coupled leaves under one agent**, so shared primitives are introduced once.
-- **Isolation:** run agents one at a time in the working folder, or each in its own git worktree
-  (WORKSPACE.md). Concurrent builds in one folder compile each other's half-written files.
-- **Agent brief:** this file + its source section + `Basic.lean` + reusable proved facts; edit
-  only owned files; change no signature; introduce no `axiom`; keep `lake build` green; do not
-  commit; report new leaves (each with a discharge sketch) and `#print axioms` of what it proved.
-- **Integrate one agent at a time:** merge, run the gate yourself, update the ledger, commit.
+When the user chose more than one agent, waves run in parallel; the mechanics, the brief and
+integration are in [AGENTS.md](AGENTS.md). The supervisor (you) owns `Basic.lean`, shared
+`Facts/` files, `LIB.lean`, `formalization.json`, the scope-boundary file, the log and every
+commit.

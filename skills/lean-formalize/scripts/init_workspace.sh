@@ -127,7 +127,8 @@ cat > "$dir/formalization.json" <<EOF
   "lib": "$lib",
   "scopeBoundaryFile": null,
   "scopeBoundaryAxioms": [],
-  "frozen": []
+  "frozen": [],
+  "agents": 1
 }
 EOF
 cp "$skill/scripts/gate.py" "$dir/gate.py"

@@ -58,5 +58,6 @@ shares its package set). Record it in the log.
   stabilises; loading all of Mathlib costs minutes on slow filesystems.
 - Explore Mathlib with `grep -rn` under `.lake/packages/mathlib/Mathlib`, `#check`, `exact?`,
   `apply?`, and `#print axioms`.
-- With concurrent subagents, each writer gets its own git worktree whose `.lake/packages` is
-  symlinked to the same packages, and its own `.lake/build`; never two builds in one folder.
+- With concurrent subagents, each writer works in its own git worktree made by
+  `scripts/agent_worktree.sh` (shared packages, private `.lake/build`); never two builds in one
+  folder.

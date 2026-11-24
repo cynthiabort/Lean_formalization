@@ -27,15 +27,17 @@ check; `curl` for a fresh Mathlib setup.
 
 Ask, for example: *"Formalize the main theorem of `notes/paper.pdf` in Lean."* The skill:
 
-1. asks for the working-folder name, library name, scope, how to obtain Mathlib, and whether to
-   use git and subagents;
+1. asks for the working-folder name, library name, scope, how to obtain Mathlib, git, and how
+   many proving agents to run in parallel (Solo, 2, 4 or 8);
 2. creates the working folder with `scripts/init_workspace.sh` — reusing a Mathlib build already
    on the machine (symlinked, no download) or a fresh pinned setup with the prebuilt cache;
    Mathlib is never compiled;
 3. transcribes the statements (`theorem … := by sorry`, grounded in Mathlib, source LaTeX above
    each), shows them to you, and freezes the approved ones;
 4. proves them by recursive decomposition into named `sorry` leaves, keeping the gate green and
-   a debt ledger in `FORMALIZATION_LOG.md` every pass;
+   a debt ledger in `FORMALIZATION_LOG.md` every pass. After a solo first pass, each pass is a
+   wave of up to N agents, each in its own git worktree (`scripts/agent_worktree.sh`: shared
+   Mathlib, private incremental build), merged and gated one at a time;
 5. finishes with `gate.py --terminal` and an independent review of the frozen statements
    against the source.
 
