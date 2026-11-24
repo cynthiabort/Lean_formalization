@@ -74,12 +74,9 @@ Conventions:
 
 ## Orchestration
 
-- **Solo first:** run one chain (a root and its cone) end to end — write, review, admit — before
-  scaling out.
-- **Wave 0, the glossary floor:** the shared definitions and deepest lemmas first.
-- **Wave 1+:** sections in parallel only if the user allows subagents; each writer owns one
-  section file, reads the whole glossary, and proposes new entries; the supervisor alone edits
-  `GLOSSARY.md`, `ledger.json` and `PAPER.md`.
+Sections are scheduled bottom-up by `plan_waves.py`; parallel waves follow
+[AGENTS.md](AGENTS.md). Whoever writes, the supervisor alone edits `GLOSSARY.md`,
+`ledger.json` and `PAPER.md`.
 
 ## The log (`INFORMALIZATION_LOG.md`)
 

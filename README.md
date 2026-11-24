@@ -57,7 +57,10 @@ Ask, for example: *"Informalize the Lean library in `./MyProject`."* The skill a
 | `standard` | reads the existing build only (asks before building) | statement round-trip (on paper, nothing compiled) + proof checks per surfaced result | ~2× writing |
 | `full` | re-runs the Lean check; may rebuild the library (never Mathlib) | also covers absorbed plumbing; KaTeX required; divergence pass if a source exists | highest |
 
-- the main results, the output folder, and optionally the source paper for a divergence report.
+- the main results, the output folder, optionally the source paper for a divergence report,
+  and how many agents to run at once (Solo, 2, 4 or 8). After a solo first section,
+  `scripts/plan_waves.py` schedules sections bottom-up: each section starts as soon as
+  everything it cites is admitted, with writers and blind reviewers running in parallel.
 
 The Lean input is never modified; the checker pins its file hashes.
 

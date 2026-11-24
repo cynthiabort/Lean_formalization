@@ -11,7 +11,8 @@ its Lean declaration. **The Lean statement is the sole ground truth**; docstring
 are untrusted hints.
 
 Skill files: [METHOD.md](METHOD.md) (how to write; read before step 5),
-[VERIFIER.md](VERIFIER.md) (the reviewer brief, step 6), `scripts/`, `templates/`.
+[VERIFIER.md](VERIFIER.md) (the reviewer brief), [AGENTS.md](AGENTS.md) (parallel waves),
+`scripts/`, `templates/`.
 `SKILL_DIR` below means this skill's folder. The Lean input is **read-only** throughout.
 
 ## Step 1 — Locate the Lean input
@@ -23,7 +24,7 @@ is built (`lake build LIB --no-build` exits 0) and whether it has its own gate s
 
 ## Step 2 — Ask the user
 
-One `AskUserQuestion` round:
+Two `AskUserQuestion` calls (at most 4 questions each): questions 1–3, then 4–6.
 
 1. **Output folder** (default: `<lean-project>/informal/`, or beside it if the input must stay
    pristine). Nothing is written outside it.
@@ -34,7 +35,7 @@ One `AskUserQuestion` round:
      plumbing absorbed into the prose.
    - **T1+T2+T3** — as T1+T2, plus an appendix mapping prose steps to the plumbing lemmas.
 3. **Audit level — how much independent checking:**
-   - **light** — one writer, no reviewer, dependencies read from the source text; no Lean
+   - **light** — no reviewer, dependencies read from the source text; no Lean
      toolchain run at all. The paper carries an "Audit level: light" banner. Cheapest.
    - **standard** (recommended) — exact dependencies from the existing build (no
      recompilation; if the library is not built, ask before building or fall back to source
@@ -48,8 +49,16 @@ One `AskUserQuestion` round:
    confirms or edits.
 5. **Source paper** (optional) — if given, a separate post-lock pass reports where the Lean
    diverges from it.
+6. **Agents** — how many subagents may run at once, as writers (one section each) and as
+   reviewers. Options **Solo (1)**, **2**, **4**, **8**; say what it costs: each agent is a
+   separate session, so token use grows roughly with the number of agents, while wall-clock
+   time drops when the library has many sections. Run `plan_waves.py` after step 4 to see how
+   many sections can proceed in parallel; recommend 4 for a library with ≥4 modules, Solo for
+   a small one. (Reviewers are always separate agents at standard/full audit; Solo means one
+   at a time.)
 
-Done when all five are recorded in `OUT/informal.json` (template: `templates/informal.json`).
+Done when all six are recorded in `OUT/informal.json` (template: `templates/informal.json`;
+the agent count goes in `agents`).
 
 ## Step 3 — Dependencies and pin
 
@@ -70,21 +79,30 @@ presented as proved.
 
 Write `OUT/ledger.json`: one row per declaration in the roots' dependency cone, with `tier`
 (T1/T2/T3, definitions in METHOD.md), a one-line `reason`, `status: "TODO"`, and `gap: true`
-where it rests on `sorry`. Done when `closure_check.py OUT --partial` reports no unclassified
+where it rests on `sorry`. Optionally group modules into sections in `informal.json` →
+`sections` (`{"Name": ["Lib.ModA", "Lib.Dir"]}`; default: one section per module). Done when `closure_check.py OUT --partial` reports no unclassified
 declaration.
 
-## Step 5 — Write bottom-up
+## Steps 5–6 — Write bottom-up, review, admit
 
-Follow [METHOD.md](METHOD.md): topological order, glossary first, each declaration written in
-terms of the already-admitted names. Set each row to `drafted`. At light audit, rows end here.
+Follow [METHOD.md](METHOD.md) for how to write, and [VERIFIER.md](VERIFIER.md) for review
+(standard and full): a fresh agent per batch, blind to docstrings and to the source paper,
+refute-by-default. A declaration is reused upward only after it is admitted (`accepted`; at
+light audit, `drafted`).
 
-## Step 6 — Review (standard and full)
+`python3 SKILL_DIR/scripts/plan_waves.py OUT` lists the sections that are READY (everything
+they cite from other sections is admitted) and their pending declarations in writing order.
 
-Dispatch reviewers per [VERIFIER.md](VERIFIER.md): a fresh subagent per batch, blind to
-docstrings and to the source paper, refute-by-default. Save each verdict file under
-`OUT/reviews/`; on ACCEPT set the row to `accepted` with `roundTrip`/`proofChecks` = `PASS` and
-`review` = the file path; on a flag set `flagged`, revise, and re-review. A declaration is
-reused upward only after acceptance.
+- **First section solo:** write and review the deepest READY section yourself (usually the
+  shared definitions), to settle the glossary floor and validate the pipeline.
+- **Then, if `agents` > 1, work in waves** — dispatching is the default from here, not
+  something to reconsider each time. Follow [AGENTS.md](AGENTS.md): dispatch writers for up to
+  `agents` READY sections in one message, send each returned section to a reviewer as soon as
+  it arrives, admit accepted entries, re-run `plan_waves.py`, and refill free agent slots with
+  newly READY sections. Write solo only when a single section is READY, and note it in the log.
+- **Solo (`agents` = 1):** the same loop, one section at a time.
+
+Done when `plan_waves.py` reports 0 pending and `closure_check.py OUT --partial` is green.
 
 ## Step 7 — Divergences (only with a source paper)
 

@@ -22,8 +22,8 @@ read before step 2 and whenever a Lake/toolchain question comes up), `scripts/`,
 
 ## Step 1 — Intake
 
-Read the source document end to end. Then ask the user, in one `AskUserQuestion` round where
-possible (propose a default for each):
+Read the source document end to end. Then ask the user in two `AskUserQuestion` calls (at
+most 4 questions each: 1–3, then 4–6), proposing a default for each:
 
 1. **Working folder** — path and name (default: `./<short-slug>-lean`).
 2. **Library name** — an UpperCamelCase Lean module name (default from the slug).

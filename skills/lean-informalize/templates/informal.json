@@ -5,5 +5,6 @@
   "audit": "standard",
   "roots": ["MyLib.main_theorem"],
   "sourcePaper": null,
-  "extraAxioms": []
+  "extraAxioms": [],
+  "agents": 1
 }
