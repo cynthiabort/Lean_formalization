@@ -36,11 +36,11 @@ mathematical topic, and each result has a conventional natural-language statemen
 with its **exact Lean declaration immediately underneath**. Distinct versions of
 a result receive separate statement-and-code pairs when needed.
 
-![Illustration of the guide: topic navigation, a mathematical theorem, its exact Lean declaration, and expandable proof and correspondence controls.](docs/images/reading-guide.png)
+![Screenshot of the WeylSums reading guide showing topic navigation, Theorem 1 in mathematical notation, and its corresponding Lean declaration.](docs/images/reading-guide.png)
 
-*Layout illustration using the Vinogradov mean value result and its actual Lean
-statement from the WeylSums example. This is an illustration, not a browser
-screenshot; the topics and statements depend on the project.*
+*Screenshot of the WeylSums reading guide: Theorem 1 appears in natural language
+and mathematical notation, with its corresponding Lean declaration directly
+below. The sidebar organizes results by topic.*
 
 A reader can:
 
