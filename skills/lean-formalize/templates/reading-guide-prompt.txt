@@ -1,0 +1,118 @@
+Build an offline HTML reading guide for a Lean repository and its accompanying
+mathematical paper.
+
+Inputs:
+- Lean repository: the completed formalization working folder DIR.
+- Paper: the authoritative source document(s) in DIR/source/.
+- Scope: the approved formalization scope and any recorded changes.
+- Optional reference guide: an existing local guide, if available.
+- Output: DIR/lean-statement-guide.html, with generator, assets, manifest,
+  validation report and regeneration instructions under DIR/guide/.
+Use the existing destination and structure when updating a guide.
+
+The reader understands the mathematics and wants to read the results alongside
+their formal statements. Preserve the Lean sources and proofs.
+
+PRIMARY PRESENTATION REQUIREMENT
+Organize the results by their mathematical topics. The main reading experience
+must consist of topic sections containing result titles, ordinary mathematical
+statements in natural language with rendered formulas, and the corresponding
+exact Lean statements immediately below them.
+
+For each result, use this order:
+1. Result number and title.
+2. One coherent natural-language mathematical statement, in conventional
+   theorem style, containing the relevant hypotheses and conclusion.
+3. The corresponding exact Lean declaration(s), directly beneath that statement.
+
+Do not insert commentary, paper excerpts, warnings, checklists, tutorial panels,
+or proof-route explanations between the natural-language statement and Lean.
+Do not introduce the statement as a "Mathematical reading summary", "formalized
+version", or other editorial label. Do not split it into "Fix the parameters",
+"Check the hypotheses", "Read the conclusion", or "Follow the proof route".
+Do not merely hide those headings while concatenating their instructional prose.
+Write an actual mathematical statement, rather than instructions to the reader
+or a vague summary saying that the theorem "gives a bound".
+
+Use standard mathematical notation and explain essential objects naturally.
+Give the mathematical meaning of project-specific predicates and structures
+in the natural-language statement; retain implementation names in the Lean
+and definition browser.
+Keep quantifier order, dependence of constants, parameter ranges and assumptions
+faithful to the corresponding Lean. If a result has materially different
+exports, pair each distinct natural-language statement with its Lean, or use
+clearly numbered clauses with an unambiguous declaration mapping.
+
+Include every in-scope paper result and important auxiliary result. When
+updating a guide, retain its existing coverage. Do not silently omit mapped
+lemmas or other in-scope statements. Use meaningful topic headings and
+put each result in one primary topic. Provide topic navigation and direct result
+links. Readers should be able to read a topic's statement/Lean pairs together.
+
+SOURCE CORRESPONDENCE
+Read the paper and inspect the actual Lean, definitions, exported theorems and
+verification records. Determine the authoritative paper version; identify any
+differences from an earlier manuscript. Map every numbered paper result and
+important auxiliary result to its Lean declarations. Explicitly distinguish
+results outside the agreed scope from missing, partial, revised, or uncertain
+correspondences within scope. The guide does not expand the proving scope.
+
+Check mathematical content rather than theorem names: hypotheses, quantifiers,
+constant dependence, ranges, conclusions and definitions. A proposition
+definition is not a proof. Natural-language statements should match the
+formalized claims; retain substantive differences from the printed paper in
+clearly accessible correspondence notes after the statement/Lean pair and on
+the correspondence/corrections pages. Do not omit an actual hypothesis merely
+to simplify the presentation.
+
+READING FEATURES
+Provide these features, preserving existing implementations when available:
+recursive definition and lemma links with back navigation, expandable complete proofs, searchable
+declarations and results, a thematic glossary, module/import browser, complete
+source files with line numbers and stable links, paper links, notation help,
+correspondence table, corrections and assumptions, provenance, and optional
+review notes/checklists with local storage and export. Keep supporting material
+below the statement/Lean pairs, in expandable sections or dedicated pages.
+
+Copy code exactly, preserving access to namespace, section-variable, typeclass
+and notation context. Distinguish source-written signatures from elaborated
+types. Prefer Lean-resolved references where feasible; for a source-text index,
+state its limitations and leave ambiguous references unlinked. Label editorial
+reading routes separately from actual computed dependencies. Identify included
+external definitions and dependency versions and disclose embedding limits.
+
+VERIFICATION AND PROVENANCE
+Distinguish current executed checks, historical saved Lean checks, editorial
+correspondence judgments, and HTML validation. Report placeholders, extra axioms
+and imported assumptions only from inspected evidence. Do not infer completeness
+or unconditionality from names or compilation. Do not invent successful checks.
+Record source hashes/revision, paper hash, Lean and dependency versions, generation
+date, and reproducible commands. Use the terminal check and statement review
+from the completed formalization, tied to the same source snapshot. If source
+changes afterward, refresh the guide and distinguish its snapshot from older
+verification evidence. A presentation-only change does not itself require a
+new Lean build.
+
+IMPLEMENTATION
+Use restrained academic typography, a persistent topic/results sidebar, readable
+formulas/code, accessible controls, and responsive layouts. The guide must open
+locally without a server or internet. Bundle scripts, styles, fonts, mathematical
+rendering and indexed source; the paper may remain a relative local PDF link.
+Provide copy controls, printing and review export. Associate personal review
+state with a source snapshot and keep it distinct from proof verification.
+
+Keep source extraction, curated mathematical statements, and interface code
+separate. Supply reproducible generation, a source manifest, and instructions.
+
+VALIDATION
+Check result coverage, exact source fidelity, locations, all internal links,
+paper page targets (printed versus physical PDF pages), mathematical rendering,
+search, navigation, nested definitions, copying, notes/export, and offline assets.
+Check that every natural-language statement is followed immediately by its Lean
+block, that topic navigation covers all results, and that the rejected summaries
+and four tutorial panels are absent from rendered result views and printing.
+
+Inspect desktop/narrow layouts in a real browser if available. If unavailable,
+state the limit and distinguish simulated DOM tests from actual visual checks.
+Deliver the HTML, generator/support files, the resolved generation prompt,
+validation report, and concise opening/regeneration instructions.

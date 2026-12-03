@@ -1,6 +1,6 @@
 ---
 name: lean-formalize
-description: Formalize mathematics from a document (paper, notes, PDF, LaTeX, Markdown) into a sorry-free Lean 4 + Mathlib library, built in a self-contained working folder with managed Lean dependencies. Use when the user points at a document and asks for a Lean formalization, to check its results in Lean, or to resume such a run.
+description: Formalize mathematics from a document (paper, notes, PDF, LaTeX, Markdown) into a sorry-free Lean 4 + Mathlib library with an offline HTML reading guide, built in a self-contained working folder with managed Lean dependencies. Use when the user points at a document and asks for a Lean formalization, to check its results in Lean, or to resume such a run.
 ---
 
 # Lean formalization
@@ -11,13 +11,15 @@ recursive: prove each result as glue over named, `sorry`'d leaf lemmas, then dis
 the same way until nothing is left.
 
 Everything lives in one **working folder** the user names: Lean config, pinned dependencies,
-the copied source, the library, the log and the gate. Nothing is written elsewhere except Lake's
-own toolchain and Mathlib-cache downloads.
+the copied source, the library, the log, the gate and the HTML reading guide. Nothing is written
+elsewhere except Lake's own toolchain and Mathlib-cache downloads.
 
 Skill files: [METHOD.md](METHOD.md) (the recursive method, read before step 4),
 [TRANSCRIBE.md](TRANSCRIBE.md) (step 3), [PARALLEL.md](PARALLEL.md) (parallel waves, step 4),
 [WORKSPACE.md](WORKSPACE.md) (dependency management,
-read before step 2 and whenever a Lake/toolchain question comes up), `scripts/`, `templates/`.
+read before step 2 and whenever a Lake/toolchain question comes up),
+[templates/reading-guide-prompt.txt](templates/reading-guide-prompt.txt) (read and execute in step 6),
+`scripts/`, `templates/`.
 `SKILL_DIR` below means this skill's folder.
 
 ## Step 1 — Intake
@@ -93,7 +95,7 @@ only when fewer than two independent clusters remain, and say so in the pass ent
 Stop and ask the user when a frozen statement looks false or too weak, when a leaf needs a
 whole missing theory (multi-day build), or before introducing any `axiom`.
 
-## Step 5 — Terminal check and report
+## Step 5 — Terminal check and statement review
 
 1. `python3 gate.py --terminal` prints `GATE GREEN (terminal)`.
 2. Dispatch one fresh subagent (or, without subagents, a separate clean pass) as an
@@ -101,6 +103,33 @@ whole missing theory (multi-day build), or before introducing any `axiom`.
    `statements.lock.json`); it reports, per statement, whether the Lean says what the source
    says — hypotheses, quantifiers, constants — defaulting to "flag if uncertain". Record its
    verdict in the log; resolve flags with the user.
-3. Report to the user: gate output (declarations audited, axioms), frozen statements, divergences
-   from the source's proof route, and anything left open. A run that stops short reports the
-   remaining debt plainly as debt.
+
+## Step 6 — Offline reading guide and final report
+
+After the terminal check and statement review, generate the reading guide as part of the
+completed formalization. Read and execute
+[templates/reading-guide-prompt.txt](templates/reading-guide-prompt.txt), resolving its inputs
+from the working folder, authoritative source documents, and approved scope. Reuse any existing
+guide infrastructure when appropriate; no reference guide is required.
+
+The main reading view groups results by mathematical topic. Each result presents a conventional
+natural-language mathematical statement with its **exact Lean directly below**. Keep explanations,
+correspondence notes and review controls after the pair or on supporting pages. Do not insert
+summary labels or separate parameter/hypothesis/conclusion/proof-route tutorial panels.
+
+Write `DIR/lean-statement-guide.html` and its reproducible generator, resolved prompt, source
+manifest, validation report and opening/regeneration instructions under `DIR/guide/` (preserve
+established paths when updating). The HTML works offline and retains linked definitions and
+proofs, source browsing, search, paper correspondence and verification provenance. Guide
+generation must not change Lean statements or proofs.
+
+Validate source fidelity, topic/result coverage, statement-to-Lean pairing, formulas, links and
+interactions as specified in the prompt. Inspect the actual browser layout when available and
+record any unavailable checks honestly. Use the step 5 evidence for the matching source snapshot;
+HTML checks are not a new Lean proof audit. Record the guide paths and validation outcome in the
+formalization log, and commit the guide with the final deliverables if git was chosen.
+
+Report to the user: gate output (declarations audited, axioms), frozen statements, divergences
+from the source's proof route, the guide link and regeneration command, validation limitations,
+and anything left open. A run that stops short reports remaining proof debt plainly; any guide
+generated for such a run must identify that incomplete status.
