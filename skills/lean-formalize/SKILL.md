@@ -36,13 +36,18 @@ most 4 questions each: 1–3, then 4–6), proposing a default for each:
    [WORKSPACE.md](WORKSPACE.md) for the trade-offs.
 5. **Version control** — `git init` the working folder (recommended), use the enclosing
    repository, or none.
-6. **Proving agents** — how many parallel subagents may prove at once in step 4. Ask this as
-   its own question with the options **Solo (1)**, **2**, **4**, **8**, and say what it costs:
+6. **Subagents** — whether to use subagents, and how many may prove at once in step 4. Ask
+   this as its own question with the options **Solo (1, no subagents)**, **2**, **4**, **8**, and say what it costs:
    each agent is a separate session with its own context and its own library build, so token
    use grows roughly with the number of agents; wall-clock time drops when the document has
    many independent results. Recommend 4 for a document with ≥4 numbered results, Solo for a
    single theorem. More than 1 needs git (agents work in separate worktrees); if the user chose
    no version control, say so and offer `git init` or Solo.
+
+**Question 6 is mandatory.** Always ask the user whether to use subagents, even if the request
+seems to imply an answer. Do not decide it yourself or leave the template default
+(`"agents": 1`) in place. If the request already names a count, still ask, and offer that
+count as the recommended option.
 
 Done when every answer is recorded: the agent count goes in `formalization.json` → `agents`,
 and everything goes into the log in step 2.

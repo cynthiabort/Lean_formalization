@@ -98,8 +98,9 @@ Give the agent a source document and a target scope, for example:
 
 The skill:
 
-1. asks for the working-folder name, library name, scope, how to obtain Mathlib, git, and how
-   many proving agents to run in parallel (Solo, 2, 4 or 8);
+1. asks for the working-folder name, library name, scope, how to obtain Mathlib, git, and
+   whether to use subagents and how many to run in parallel (Solo, 2, 4 or 8); it always asks
+   the subagent question;
 2. creates the working folder with `scripts/init_workspace.sh` — reusing a Mathlib build already
    on the machine (symlinked, no download) or a fresh pinned setup with the prebuilt cache;
    Mathlib is never compiled;
@@ -172,7 +173,8 @@ If a claim depends on an unfinished proof, the paper marks that gap.
 The skill asks for:
 
 - **tier** — `T1` (main results), `T1+T2` (plus substantive lemmas, recommended), or
-  `T1+T2+T3` (plus an appendix on Lean plumbing);
+  `T1+T2+T3` (plus an appendix on Lean plumbing). It always asks, even when your request
+  suggests a tier;
 - **audit level** — the cost knob:
 
 | Level | Lean toolchain | Independent review | Cost |

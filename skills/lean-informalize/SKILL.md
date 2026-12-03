@@ -57,6 +57,11 @@ Two `AskUserQuestion` calls (at most 4 questions each): questions 1â€“3, then 4â
    a small one. (Reviewers are always separate agents at standard/full audit; Solo means one
    at a time.)
 
+**Question 2 (tier) is mandatory.** Always ask the user for the tier, even if the request
+seems to imply one (for example, "main results and supporting lemmas"). Do not decide it
+yourself or leave the template default (`"surface": "T1+T2"`) in place. If the request
+suggests a tier, still ask, and offer that tier as the recommended option.
+
 Done when all six are recorded in `OUT/informal.json` (template: `templates/informal.json`;
 the agent count goes in `agents`).
 
