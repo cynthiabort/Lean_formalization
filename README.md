@@ -216,3 +216,7 @@ The logs, frozen statements and pinned dependencies support resuming a run.
 Extracted from the recursive-formalization and informalization method prompts of a completed
 formalization + informalization run, generalised to be paper-agnostic. The bundled scripts were
 regression-tested against that run and a toy library.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
